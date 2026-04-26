@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import DynamicEditor, { formatLabel } from './DynamicEditor';
-import { getSiteContent, savePageContent, resetPageToDefault, revertPageToPrevious, hasPreviousSnapshot } from '../utils/content';
+import { getSiteContent, savePageContent, resetPageToDefault, revertPageToPrevious, hasPreviousSnapshot, saveRemotePageContent } from '../utils/content';
 import { FONT_OPTIONS } from '../App';
 import './AdminStyles.css';
 
@@ -46,7 +46,12 @@ const AdminDashboard = () => {
 
   const handleLogin = (e) => {
     e.preventDefault();
-    if (password === 'admin123') {
+    const expected = import.meta.env.VITE_ADMIN_PASSWORD;
+    if (!expected) {
+      alert('Admin password is not configured. Set VITE_ADMIN_PASSWORD in your environment and rebuild.');
+      return;
+    }
+    if (password === expected) {
       setIsAuthenticated(true);
       sessionStorage.setItem('admin_auth', 'true');
       loadData();
@@ -68,29 +73,37 @@ const AdminDashboard = () => {
     }));
   };
 
-  const handleSaveChanges = () => {
+  const handleSaveChanges = async () => {
     setIsSaving(true);
-    savePageContent(activeTab, siteContent[activeTab]);
-    setTimeout(() => {
-      setIsSaving(false);
-      setCanRevert(true); // a snapshot now exists
+    const pageData = siteContent[activeTab];
+    savePageContent(activeTab, pageData);
+    const synced = await saveRemotePageContent(activeTab, pageData);
+    setIsSaving(false);
+    setCanRevert(true); // a snapshot now exists
+    if (synced) {
       alert('Changes saved successfully!');
-    }, 500);
+    } else {
+      alert('Saved locally, but failed to sync to the backend. The live site will not reflect this change until the backend save succeeds. Check your network/Supabase configuration and try again.');
+    }
   };
 
-  const handleRevertToPrevious = () => {
+  const handleRevertToPrevious = async () => {
     if (window.confirm(`Revert "${activeTab}" to its previously saved state? Your current unsaved changes will be lost.`)) {
       const restored = revertPageToPrevious(activeTab);
       if (restored) {
         setSiteContent(prev => ({ ...prev, [activeTab]: restored }));
         setCanRevert(hasPreviousSnapshot(activeTab));
+        const synced = await saveRemotePageContent(activeTab, restored);
+        if (!synced) {
+          alert('Reverted locally, but failed to sync to the backend. The live site will still show the previous content.');
+        }
       } else {
         alert('No previous save found for this page.');
       }
     }
   };
 
-  const handleResetPage = () => {
+  const handleResetPage = async () => {
     if (window.confirm(`Are you sure you want to reset the "${activeTab}" page to its original default content? This action cannot be undone.`)) {
       const defaultData = resetPageToDefault(activeTab);
       setSiteContent(prev => ({
@@ -98,6 +111,10 @@ const AdminDashboard = () => {
         [activeTab]: defaultData
       }));
       setCanRevert(true); // snapshot of pre-reset state is now stored
+      const synced = await saveRemotePageContent(activeTab, defaultData);
+      if (!synced) {
+        alert('Reset locally, but failed to sync to the backend. The live site will still show the previous content.');
+      }
     }
   };
 
@@ -143,7 +160,7 @@ const AdminDashboard = () => {
 
   const tabs = Object.keys(siteContent).filter(k => k !== 'settings');
 
-  const handleFontChange = (fontName) => {
+  const handleFontChange = async (fontName) => {
     setSelectedFont(fontName);
     // Live-preview the font immediately
     const fontOption = FONT_OPTIONS.find(f => f.name === fontName);
@@ -157,9 +174,14 @@ const AdminDashboard = () => {
       document.body.style.fontFamily = `'${fontName}', system-ui, sans-serif`;
     }
     // Persist to content
-    savePageContent('settings', { ...( siteContent.settings || {}), font: fontName });
+    const updatedSettings = { ...(siteContent.settings || {}), font: fontName };
+    savePageContent('settings', updatedSettings);
     setSiteContent(prev => ({ ...prev, settings: { ...(prev.settings || {}), font: fontName } }));
     window.dispatchEvent(new Event('lundun_font_changed'));
+    const synced = await saveRemotePageContent('settings', updatedSettings);
+    if (!synced) {
+      console.warn('[CMS] Font preference saved locally but failed to sync to the backend.');
+    }
   };
 
   return (

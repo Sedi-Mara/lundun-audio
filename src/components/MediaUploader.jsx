@@ -6,9 +6,16 @@ const isCloudinaryUrl = (url) => url && url.includes('res.cloudinary.com');
 const isAudioUrl = (url) => url && /\.(mp3|wav|ogg|flac|aac|m4a)/i.test(url);
 const isVideoUrl = (url) => url && /\.(mp4|webm|mov)/i.test(url);
 
+const LARGE_INLINE_BYTES = 500 * 1024; // 500KB threshold for warning
+const isDataUrl = (url) => typeof url === 'string' && url.startsWith('data:');
+const formatBytes = (bytes) => bytes >= 1024 * 1024
+  ? `${(bytes / (1024 * 1024)).toFixed(1)} MB`
+  : `${Math.round(bytes / 1024)} KB`;
+
 const MediaUploader = ({ currentUrl, onAddMedia }) => {
   const fileInputRef = useRef(null);
   const [showHelp, setShowHelp] = useState(false);
+  const [sizeWarning, setSizeWarning] = useState(null);
 
   const extractYouTubeId = (url) => {
     const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
@@ -19,6 +26,11 @@ const MediaUploader = ({ currentUrl, onAddMedia }) => {
   const handleFileUpload = (e) => {
     const file = e.target.files[0];
     if (file) {
+      if (file.size > LARGE_INLINE_BYTES) {
+        setSizeWarning(`This file is ${formatBytes(file.size)}. Embedding it inline will bloat your CMS database row and slow page loads. Consider uploading to Cloudinary and pasting the URL instead.`);
+      } else {
+        setSizeWarning(null);
+      }
       const reader = new FileReader();
       reader.onloadend = () => onAddMedia(reader.result);
       reader.readAsDataURL(file);
@@ -29,6 +41,9 @@ const MediaUploader = ({ currentUrl, onAddMedia }) => {
   const urlType = isAudioUrl(currentUrl) ? 'audio'
     : isVideoUrl(currentUrl) ? 'video'
     : currentUrl ? 'image/other' : null;
+
+  const inlineDataUrlSize = isDataUrl(currentUrl) ? currentUrl.length : 0;
+  const isLargeInline = inlineDataUrlSize > LARGE_INLINE_BYTES;
 
   return (
     <div style={{ marginTop: '0.5rem' }}>
@@ -81,6 +96,11 @@ const MediaUploader = ({ currentUrl, onAddMedia }) => {
               ☁ Cloudinary CDN
             </span>
           )}
+          {isLargeInline && (
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', fontSize: '0.75rem', color: '#fbbf24', background: 'rgba(251,191,36,0.08)', border: '1px solid rgba(251,191,36,0.25)', borderRadius: '9999px', padding: '0.15rem 0.6rem' }}>
+              ⚠ Inline {formatBytes(inlineDataUrlSize)}
+            </span>
+          )}
           {urlType && (
             <span style={{ fontSize: '0.75rem', color: '#9ca3af', textTransform: 'capitalize' }}>
               {urlType}
@@ -95,6 +115,21 @@ const MediaUploader = ({ currentUrl, onAddMedia }) => {
           {showHelp ? 'Hide help' : 'Using Cloudinary?'}
         </button>
       </div>
+
+      {sizeWarning && (
+        <div style={{
+          marginTop: '0.5rem',
+          background: 'rgba(251,191,36,0.08)',
+          border: '1px solid rgba(251,191,36,0.25)',
+          borderRadius: '8px',
+          padding: '0.6rem 0.8rem',
+          fontSize: '0.78rem',
+          color: '#fbbf24',
+          lineHeight: 1.5
+        }}>
+          ⚠ {sizeWarning}
+        </div>
+      )}
 
       {/* Collapsible Cloudinary guide */}
       {showHelp && (

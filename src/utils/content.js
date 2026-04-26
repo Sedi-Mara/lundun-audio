@@ -22,20 +22,25 @@ export const initContent = () => {
   localStorage.setItem(SITE_CONTENT_KEY, JSON.stringify(content));
 };
 
-/**
- * Deep merges new content into existing content.
- */
-const mergeContent = (existing, updated) => {
-  const result = { ...existing };
+const isPlainObject = (v) => typeof v === 'object' && v !== null && !Array.isArray(v);
 
-  for (const key in updated) {
-    if (typeof updated[key] === 'object' && updated[key] !== null && !Array.isArray(updated[key])) {
-      result[key] = mergeContent(result[key] || {}, updated[key]);
-    } else {
-      result[key] = updated[key];
+/**
+ * Adds missing keys from `defaults` onto `existing` without overwriting any
+ * existing values. Arrays and primitives in `existing` are preserved as-is —
+ * only nested plain objects get recursively merged so newly-introduced
+ * sub-keys can flow in.
+ */
+const mergeContent = (existing, defaults) => {
+  if (!isPlainObject(existing) || !isPlainObject(defaults)) return existing;
+
+  const result = { ...existing };
+  for (const key in defaults) {
+    if (!(key in result)) {
+      result[key] = defaults[key];
+    } else if (isPlainObject(result[key]) && isPlainObject(defaults[key])) {
+      result[key] = mergeContent(result[key], defaults[key]);
     }
   }
-
   return result;
 };
 
