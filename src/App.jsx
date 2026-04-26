@@ -11,7 +11,7 @@ import Team from './pages/Team';
 import Contact from './pages/Contact';
 import Library from './pages/Library';
 import AdminDashboard from './components/AdminDashboard';
-import { getPageContent } from './utils/content';
+import { getPageContent, initContent } from './utils/content';
 
 const FONT_OPTIONS = [
   { name: 'Inter',              google: 'Inter:wght@300;400;500;600;700' },
@@ -26,6 +26,9 @@ export { FONT_OPTIONS };
 
 function FontManager() {
   useEffect(() => {
+    // Ensure localStorage is updated with latest content
+    initContent();
+    
     const applyFont = () => {
       const settings = getPageContent('settings');
       const fontName = settings?.font || 'Inter';

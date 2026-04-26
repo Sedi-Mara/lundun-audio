@@ -10,15 +10,15 @@
     "ctaTitle": "Ready to elevate your sound?",
     "ctaSubtitle": "Reach out to discuss how a refined auditory presence can quietly transform your brand or production.",
     "logos": [
-      { "src": "https://res.cloudinary.com/dtl8l1au7/image/upload/Netflix_2015_logo.svg", "alt": "Netflix", "colored": false },
-      { "src": "https://res.cloudinary.com/dtl8l1au7/image/upload/Apple_Music_logo.svg", "alt": "Apple Music", "colored": false },
-      { "src": "https://res.cloudinary.com/dtl8l1au7/image/upload/Self_service_showmax_logo_new.svg", "alt": "Showmax", "colored": false },
-      { "src": "https://res.cloudinary.com/dtl8l1au7/image/upload/Nando%27s_wordmark.svg", "alt": "Nando's", "colored": false },
-      { "src": "https://res.cloudinary.com/dtl8l1au7/image/upload/Sony_Music_Entertainment_Logo_2023.svg", "alt": "Sony Music", "colored": false },
-      { "src": "https://res.cloudinary.com/dtl8l1au7/image/upload/game-seeklogo.svg", "alt": "Game Stores", "colored": true },
-      { "src": "https://res.cloudinary.com/dtl8l1au7/image/upload/JSE.svg", "alt": "JSE", "colored": false },
-      { "src": "https://res.cloudinary.com/dtl8l1au7/image/upload/msmlogoweb.png", "alt": "MSM Property Fund", "colored": false },
-      { "src": "https://res.cloudinary.com/dtl8l1au7/image/upload/clover-logo-2024.svg", "alt": "Clover", "colored": true }
+      { "src": "/Netflix_2015_logo.svg", "alt": "Netflix", "colored": false },
+      { "src": "/Apple_Music_logo.svg", "alt": "Apple Music", "colored": false },
+      { "src": "/Self_service_showmax_logo_new.svg", "alt": "Showmax", "colored": false },
+      { "src": "/Nando's_wordmark.svg", "alt": "Nando's", "colored": false },
+      { "src": "/Sony_Music_Entertainment_Logo_2023.svg", "alt": "Sony Music", "colored": false },
+      { "src": "/game-seeklogo.svg", "alt": "Game Stores", "colored": true },
+      { "src": "/JSE.svg", "alt": "JSE", "colored": false },
+      { "src": "/msmlogoweb.png", "alt": "MSM Property Fund", "colored": false },
+      { "src": "/clover-logo-2024.svg", "alt": "Clover", "colored": true }
     ],
     "campaigns": [
       { "brand": "Nando's", "campaign": "Open Letter", "videoId": "lV5yMuKeTlE" }, 
@@ -37,9 +37,9 @@
       { "title": "African Film Score", "audioSrc": "/African Film Score.wav" }
     ],
     "capabilities": [
-      { "title": "Original Composition", "desc": "Bespoke scores crafted for film, television series, advertising, and documentaries.", "image": "https://res.cloudinary.com/dtl8l1au7/image/upload/cap_composition.png" },
-      { "title": "Sync Licensing", "desc": "High-quality, licensable tracks completely ready for media placement and campaigns.", "image": "https://res.cloudinary.com/dtl8l1au7/image/upload/cap_licensing.png" },
-      { "title": "Mixing & Mastering", "desc": "Professional audio refinement services to enhance overall presence and sonic quality.", "image": "https://res.cloudinary.com/dtl8l1au7/image/upload/cap_mixing.png" }
+      { "title": "Original Composition", "desc": "Bespoke scores crafted for film, television series, advertising, and documentaries.", "image": "/cap_composition.png" },
+      { "title": "Sync Licensing", "desc": "High-quality, licensable tracks completely ready for media placement and campaigns.", "image": "/cap_licensing.png" },
+      { "title": "Mixing & Mastering", "desc": "Professional audio refinement services to enhance overall presence and sonic quality.", "image": "/cap_mixing.png" }
     ]
   },
   "about": {
@@ -47,12 +47,12 @@
     "heroTitle": "Creative force &\nproducer.",
     "heroSubtitle": "John Lundun is a SAMA-Nominated artist and SAMA-winning music producer and composer, specializing in creating iconic sound for major brands, television, and film.",
     "accolades": [
-      { "src": "https://res.cloudinary.com/dtl8l1au7/image/upload/SAMA31-Black-1.png", "alt": "SAMA Award", "label": "SAMA Nominated", "isWhiteBlock": true, "useOriginalColors": false },
-      { "src": "https://res.cloudinary.com/dtl8l1au7/image/upload/Netflix_2015_logo.svg", "alt": "Netflix", "label": "Netflix", "isWhiteBlock": false, "useOriginalColors": false },
-      { "src": "https://res.cloudinary.com/dtl8l1au7/image/upload/Self_service_showmax_logo_new.svg", "alt": "Showmax", "label": "Showmax", "isWhiteBlock": false, "useOriginalColors": false },
-      { "src": "https://res.cloudinary.com/dtl8l1au7/image/upload/Apple_Music_logo.svg", "alt": "Apple Music", "label": "Apple Music", "isWhiteBlock": false, "useOriginalColors": false },
-      { "src": "https://res.cloudinary.com/dtl8l1au7/image/upload/Damelin_logo_and_motto.svg", "alt": "Damelin", "label": "Damelin", "isWhiteBlock": false, "useOriginalColors": false },
-      { "src": "https://res.cloudinary.com/dtl8l1au7/image/upload/Tshwane_University_of_Technology_logo.svg", "alt": "TUT", "label": "TUT Alumni", "isWhiteBlock": false, "useOriginalColors": false }
+      { "src": "https://res.cloudinary.com/dtl8l1au7/image/upload/v1769687948/SAMA31-Black-1_pw9qog.png", "label": "SAMA Nominated", "isWhiteBlock": true, "useOriginalColors": false },
+      { "src": "https://res.cloudinary.com/dtl8l1au7/image/upload/v1769687905/Netflix_2015_logo_lcb5y2.svg", "alt": "Netflix", "label": "Netflix", "isWhiteBlock": false, "useOriginalColors": false },
+      { "src": "https://res.cloudinary.com/dtl8l1au7/image/upload/v1769687920/Self_service_showmax_logo_new_fitu3q.svg", "alt": "Showmax", "label": "Showmax", "isWhiteBlock": false, "useOriginalColors": false },
+      { "src": "https://res.cloudinary.com/dtl8l1au7/image/upload/v1769687975/Apple_Music_logo_v0jczr.svg", "alt": "Apple Music", "label": "Apple Music", "isWhiteBlock": false, "useOriginalColors": false },
+      { "src": "https://res.cloudinary.com/dtl8l1au7/image/upload/v1769687880/Damelin_logo_and_motto_kmp0bv.svg", "alt": "Damelin", "label": "Damelin", "isWhiteBlock": false, "useOriginalColors": false },
+      { "src": "https://res.cloudinary.com/dtl8l1au7/image/upload/v1769688143/Tshwane_University_of_Technology_logo_pgzlfz.svg", "alt": "TUT", "label": "TUT Alumni", "isWhiteBlock": false, "useOriginalColors": false }
     ],
     "sections": [
       {
@@ -74,10 +74,10 @@
     "heroTitle": "Refined Capabilities.",
     "heroSubtitle": "Professional composition, licensing, and audio engineering ready for premium media format placements.",
     "list": [
-       { "title": "Original Composition", "desc": "Bespoke scores for film, television series, advertising campaigns, and documentaries. We craft compelling sonic narratives tailored to your unique visual story.", "image": "https://res.cloudinary.com/dtl8l1au7/image/upload/cap_composition.png" },
-       { "title": "Voice Over Recording", "desc": "Highly professional voice over capture services for commercials, narrations, and broadcast media. Pristine recording environments for absolute clarity.", "image": "https://res.cloudinary.com/dtl8l1au7/image/upload/srv_voiceover.png" },
-       { "title": "Sync Licensing", "desc": "Access to high-quality, fully licensable tracks ready for immediate media placement. An expansive library crossing varying genres and emotional palletes.", "image": "https://res.cloudinary.com/dtl8l1au7/image/upload/cap_licensing.png" },
-       { "title": "Mixing & Mastering", "desc": "Industry-standard mixing and mastering services designed to heavily enhance your audio quality, ensuring it translates perfectly across all modern playback platforms.", "image": "https://res.cloudinary.com/dtl8l1au7/image/upload/cap_mixing.png" }
+       { "title": "Original Composition", "desc": "Bespoke scores for film, television series, advertising campaigns, and documentaries. We craft compelling sonic narratives tailored to your unique visual story.", "image": "/cap_composition.png" },
+       { "title": "Voice Over Recording", "desc": "Highly professional voice over capture services for commercials, narrations, and broadcast media. Pristine recording environments for absolute clarity.", "image": "/srv_voiceover.png" },
+       { "title": "Sync Licensing", "desc": "Access to high-quality, fully licensable tracks ready for immediate media placement. An expansive library crossing varying genres and emotional palletes.", "image": "/cap_licensing.png" },
+       { "title": "Mixing & Mastering", "desc": "Industry-standard mixing and mastering services designed to heavily enhance your audio quality, ensuring it translates perfectly across all modern playback platforms.", "image": "/cap_mixing.png" }
     ]
   },
   "portfolio": {
@@ -85,25 +85,25 @@
     "heroTitle": "Selected Works.",
     "heroSubtitle": "Explore our hand-crafted commercial scores, television themes, and elite original music productions.",
     "projects": [
-      { "brand": "Piano Love", "desc": "Netflix Movie Scoring", "category": "Film & TV", "image": "https://res.cloudinary.com/dtl8l1au7/image/upload/Piano_Love_Netflix_Movie.png" },
-      { "brand": "Outlaws Season 2", "desc": "Showmax Series Core Audio", "category": "Film & TV", "image": "https://res.cloudinary.com/dtl8l1au7/image/upload/outlaws_s2_Showmax_Series.webp" },
+      { "brand": "Piano Love", "desc": "Netflix Movie Scoring", "category": "Film & TV", "image": "https://res.cloudinary.com/dtl8l1au7/image/upload/v1768217847/Piano_Love_Piano_Love_Netflix_Movie_mjrfx1.png" },
+      { "brand": "Outlaws Season 2", "desc": "Showmax Series Core Audio", "category": "Film & TV", "image": "https://res.cloudinary.com/dtl8l1au7/image/upload/v1768217890/outlaws_S2_Showmax_Series_jytdw7.png" },
       { "brand": "Nando's", "desc": "Open Letter Campaign", "category": "Advertisements", "videoId": "lV5yMuKeTlE" }, 
       { "brand": "Game Stores", "desc": "Back to School", "category": "Advertisements", "videoId": "85_I3SGIY1o" },
-      { "brand": "Berita", "desc": "Songs In The Key Of Life (SAMA Award Winning Album)", "category": "Original Music", "image": "https://res.cloudinary.com/dtl8l1au7/image/upload/Berita_Songs_In_The_Key_Of_Life.jpg" },
-      { "brand": "John Lundun", "desc": "Lo-Fiano", "category": "Original Music", "image": "https://res.cloudinary.com/dtl8l1au7/image/upload/John_Lundun_Lo-Fiano.jpeg" },
+      { "brand": "Berita", "desc": "Songs In The Key Of Life (SAMA Award Winning Album)", "category": "Original Music", "image": "https://res.cloudinary.com/dtl8l1au7/image/upload/v1768217522/Berita_-_Songs_In_The_Key_Of_Life_SAMA_Award_Winning_Album_nvab4r.jpg" },
+      { "brand": "John Lundun", "desc": "Lo-Fiano", "category": "Original Music", "image": "https://res.cloudinary.com/dtl8l1au7/image/upload/v1768217520/John_Lundun_-_Lo-Fiano_petvsw.jpg" },
       { "brand": "Nando's x Kwesta", "desc": "Oh What A Place", "category": "Advertisements", "videoId": "di10pOkQxrk", "native": true },
-      { "brand": "Mkhize to Masemola", "desc": "Showmax Movie Sound Design", "category": "Film & TV", "image": "https://res.cloudinary.com/dtl8l1au7/image/upload/Mkhize_to_Masemola_Showmax_Movie.png" },
-      { "brand": "Kwesta ft Wale", "desc": "Spirit", "category": "Original Music", "image": "https://res.cloudinary.com/dtl8l1au7/image/upload/Kwesta_ft_Wale_Spirit.jpg" },
+      { "brand": "Mkhize to Masemola", "desc": "Showmax Movie Sound Design", "category": "Film & TV", "image": "https://res.cloudinary.com/dtl8l1au7/image/upload/v1768217906/Mkhize_to_Masemola_Showmax_Movie_ux08cr.png" },
+      { "brand": "Kwesta ft Wale", "desc": "Spirit", "category": "Original Music", "image": "https://res.cloudinary.com/dtl8l1au7/image/upload/v1768217519/Kwesta_ft_Wale_-_Spirit_pdvcrz.jpg" },
       { "brand": "Game Stores", "desc": "Heritage Day", "category": "Advertisements", "videoId": "xWyXW8s_Rp8" },
       { "brand": "JSE", "desc": "Claim It", "category": "Advertisements", "videoId": "RLaC7aGCtNE", "native": true },
-      { "brand": "Dulas", "desc": "eVod Movie Theme & Score", "category": "Film & TV", "image": "https://res.cloudinary.com/dtl8l1au7/image/upload/Dulas_eVod_Movie.png" },
-      { "brand": "Major League DJz & Azana", "desc": "For A Reason", "category": "Original Music", "image": "https://res.cloudinary.com/dtl8l1au7/image/upload/azana-major-league-djz-for-a-reason.jpg" },
+      { "brand": "Dulas", "desc": "eVod Movie Theme & Score", "category": "Film & TV", "image": "https://res.cloudinary.com/dtl8l1au7/image/upload/v1768217930/Dulas_eVod_Movie_kwivgx.png" },
+      { "brand": "Major League DJz & Azana", "desc": "For A Reason", "category": "Original Music", "image": "https://res.cloudinary.com/dtl8l1au7/image/upload/v1768217519/azana-major-league-djz-for-a-reason-ft-ntokzin-phonikz-john-lundun-fakaza-2024_03_08_09_02_33-ubetoo_ytvnny.webp" },
       { "brand": "Tropika", "desc": "Nothing Smoother", "category": "Advertisements", "videoId": "DtucbqCEB4M" },
-      { "brand": "Berita & Ndlovu Youth Choir", "desc": "GBV Campaign Song", "category": "Original Music", "image": "https://res.cloudinary.com/dtl8l1au7/image/upload/Berita_Ndlovu_Youth_Choir_GBV.jpeg" },
-      { "brand": "NaakMusiq ft Bucie", "desc": "Ntombi", "category": "Original Music", "image": "https://res.cloudinary.com/dtl8l1au7/image/upload/NaakMusiq_ft_Bucie_Ntombi.jpg" },
+      { "brand": "Berita & Ndlovu Youth Choir", "desc": "GBV Campaign Song", "category": "Original Music", "image": "https://res.cloudinary.com/dtl8l1au7/image/upload/v1768217519/Berita_Ndlovu_Youth_Choir_-_GBV_Campaign_Song_ksoy93.jpg" },
+      { "brand": "NaakMusiq ft Bucie", "desc": "Ntombi", "category": "Original Music", "image": "https://res.cloudinary.com/dtl8l1au7/image/upload/v1768217519/NaakMusiq_ft_Bucie_-_Ntombi_gfdzq8.jpg" },
       { "brand": "Game Stores", "desc": "Black Friday", "category": "Advertisements", "videoId": "4V3wM-29cho" },
-      { "brand": "Thabsie ft JR", "desc": "African Queen", "category": "Original Music", "image": "https://res.cloudinary.com/dtl8l1au7/image/upload/Thabsie_ft_JR_African_Queen.jpg" },
-      { "brand": "Abo Mkhulu", "desc": "Movie Scoring", "category": "Film & TV", "image": "https://res.cloudinary.com/dtl8l1au7/image/upload/Abo_Mkhulu_Movie.jpg" }
+      { "brand": "Thabsie ft JR", "desc": "African Queen", "category": "Original Music", "image": "https://res.cloudinary.com/dtl8l1au7/image/upload/v1768217520/Thabsie_ft_JR_-_African_Queen_br8cga.jpg" },
+      { "brand": "Abo Mkhulu", "desc": "Movie Scoring", "category": "Film & TV", "image": "https://res.cloudinary.com/dtl8l1au7/image/upload/v1768217939/Abo_Mkhulu_Movie_dz3mbp.jpg" }
     ]
   },
   "team": {

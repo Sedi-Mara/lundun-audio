@@ -5,33 +5,49 @@ const SITE_PREV_KEY = 'lundun_audio_site_prev_v3';
 
 /**
  * Initializes site content in localStorage from json if not already present.
+ * Now also updates existing content with new JSON data.
  */
 export const initContent = () => {
   const existing = localStorage.getItem(SITE_CONTENT_KEY);
-  if (!existing) {
-    localStorage.setItem(SITE_CONTENT_KEY, JSON.stringify(siteContentJson));
+  let content = siteContentJson;
+  
+  if (existing) {
+    const parsed = JSON.parse(existing);
+    // Deep merge: update existing content with new JSON data
+    content = mergeContent(parsed, siteContentJson);
   }
+  
+  localStorage.setItem(SITE_CONTENT_KEY, JSON.stringify(content));
 };
 
 /**
- * Gets all site content from localStorage.
+ * Deep merges new content into existing content
+ */
+const mergeContent = (existing, updated) => {
+  const result = { ...existing };
+  
+  for (const key in updated) {
+    if (typeof updated[key] === 'object' && updated[key] !== null && !Array.isArray(updated[key])) {
+      // Deep merge objects
+      result[key] = mergeContent(result[key] || {}, updated[key]);
+    } else {
+      // Replace arrays and primitives
+      result[key] = updated[key];
+    }
+  }
+  
+  return result;
+};
+
+/**
+ * Gets all site content from localStorage, merging with latest JSON.
  */
 export const getSiteContent = () => {
-  initContent();
+  initContent(); // This now updates localStorage with latest JSON
   const contentString = localStorage.getItem(SITE_CONTENT_KEY);
   if (!contentString) return siteContentJson;
   
-  const content = JSON.parse(contentString);
-  // Merge missing top-level keys from JSON into localStorage content
-  let modified = false;
-  for (const key in siteContentJson) {
-    if (!content[key]) {
-      content[key] = siteContentJson[key];
-      modified = true;
-    }
-  }
-  if (modified) saveSiteContent(content);
-  return content;
+  return JSON.parse(contentString);
 };
 
 /**
