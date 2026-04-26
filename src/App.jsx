@@ -11,7 +11,7 @@ import Team from './pages/Team';
 import Contact from './pages/Contact';
 import Library from './pages/Library';
 import AdminDashboard from './components/AdminDashboard';
-import { getPageContent, initContent } from './utils/content';
+import { getPageContent, initContent, initRemoteContent } from './utils/content';
 
 const FONT_OPTIONS = [
   { name: 'Inter',              google: 'Inter:wght@300;400;500;600;700' },
@@ -26,15 +26,14 @@ export { FONT_OPTIONS };
 
 function FontManager() {
   useEffect(() => {
-    // Ensure localStorage is updated with latest content
     initContent();
-    
+    initRemoteContent();
+
     const applyFont = () => {
       const settings = getPageContent('settings');
       const fontName = settings?.font || 'Inter';
       const fontOption = FONT_OPTIONS.find(f => f.name === fontName) || FONT_OPTIONS[0];
 
-      // Inject or update Google Fonts link
       let link = document.getElementById('gfont-loader');
       if (!link) {
         link = document.createElement('link');
@@ -44,19 +43,25 @@ function FontManager() {
       }
       link.href = `https://fonts.googleapis.com/css2?family=${fontOption.google}&display=swap`;
 
-      // Override the CSS variable and body font directly (beats Tailwind's body rule)
+      document.documentElement.style.setProperty('--font-sans', `'${fontName}', system-ui, sans-serif`);
+      document.documentElement.style.fontFamily = `'${fontName}', system-ui, sans-serif`;
       document.body.style.setProperty('--font-sans', `'${fontName}', system-ui, sans-serif`);
       document.body.style.fontFamily = `'${fontName}', system-ui, sans-serif`;
     };
 
     applyFont();
 
-    // Re-apply on storage changes (e.g. admin saves font)
     const onStorage = (e) => {
       if (e.key && e.key.startsWith('lundun_audio')) applyFont();
     };
+
     window.addEventListener('storage', onStorage);
-    return () => window.removeEventListener('storage', onStorage);
+    window.addEventListener('lundun_font_changed', applyFont);
+
+    return () => {
+      window.removeEventListener('storage', onStorage);
+      window.removeEventListener('lundun_font_changed', applyFont);
+    };
   }, []);
 
   return null;

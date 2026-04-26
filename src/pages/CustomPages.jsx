@@ -1,13 +1,9 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { Helmet } from 'react-helmet-async';
-import { getPages } from '../utils/content';
+import { usePages } from '../utils/usePages';
 
 const CustomPages = () => {
-  const [pages, setPages] = useState([]);
-
-  useEffect(() => {
-    setPages(getPages());
-  }, []);
+  const pages = usePages();
 
   return (
     <div className="pt-24 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">

@@ -1,10 +1,10 @@
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
-import { getPageContent } from '../utils/content';
 import SEO from '../components/SEO';
+import { useSiteContent } from '../utils/useSiteContent';
 
 export default function About({ previewContent }) {
-  const content = previewContent || getPageContent('about');
+  const content = useSiteContent('about', previewContent);
   return (
     <>
       <SEO

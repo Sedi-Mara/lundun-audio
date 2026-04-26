@@ -2,51 +2,50 @@ import siteContentJson from '../data/siteContent.json';
 
 const SITE_CONTENT_KEY = 'lundun_audio_site_content_v3';
 const SITE_PREV_KEY = 'lundun_audio_site_prev_v3';
+const REMOTE_API_PATH = '/api/content';
+
+const isBrowser = typeof window !== 'undefined' && typeof window.fetch === 'function';
 
 /**
  * Initializes site content in localStorage from json if not already present.
- * Now also updates existing content with new JSON data.
+ * Also merges existing localStorage with any new JSON defaults.
  */
 export const initContent = () => {
   const existing = localStorage.getItem(SITE_CONTENT_KEY);
   let content = siteContentJson;
-  
+
   if (existing) {
     const parsed = JSON.parse(existing);
-    // Deep merge: update existing content with new JSON data
     content = mergeContent(parsed, siteContentJson);
   }
-  
+
   localStorage.setItem(SITE_CONTENT_KEY, JSON.stringify(content));
 };
 
 /**
- * Deep merges new content into existing content
+ * Deep merges new content into existing content.
  */
 const mergeContent = (existing, updated) => {
   const result = { ...existing };
-  
+
   for (const key in updated) {
     if (typeof updated[key] === 'object' && updated[key] !== null && !Array.isArray(updated[key])) {
-      // Deep merge objects
       result[key] = mergeContent(result[key] || {}, updated[key]);
     } else {
-      // Replace arrays and primitives
       result[key] = updated[key];
     }
   }
-  
+
   return result;
 };
 
 /**
- * Gets all site content from localStorage, merging with latest JSON.
+ * Gets all site content from localStorage, merging with latest JSON defaults.
  */
 export const getSiteContent = () => {
-  initContent(); // This now updates localStorage with latest JSON
+  initContent();
   const contentString = localStorage.getItem(SITE_CONTENT_KEY);
   if (!contentString) return siteContentJson;
-  
   return JSON.parse(contentString);
 };
 
@@ -56,6 +55,11 @@ export const getSiteContent = () => {
 export const getPageContent = (pageKey) => {
   const content = getSiteContent();
   return content[pageKey] || siteContentJson[pageKey];
+};
+
+export const getPages = () => {
+  const content = getSiteContent();
+  return content.pages || content.customPages || [];
 };
 
 /**
@@ -88,7 +92,6 @@ export const hasPreviousSnapshot = (pageKey) => {
 
 export const savePageContent = (pageKey, pageData) => {
   const content = getSiteContent();
-  // Snapshot the current saved state before overwriting
   if (content[pageKey]) saveSnapshot(pageKey, content[pageKey]);
   content[pageKey] = pageData;
   saveSiteContent(content);
@@ -106,9 +109,7 @@ export const revertPageToPrevious = (pageKey) => {
   const content = getSiteContent();
   const restoredData = prev[pageKey];
 
-  // The current "saved" becomes the new snapshot so you can undo the undo
   saveSnapshot(pageKey, content[pageKey]);
-
   content[pageKey] = restoredData;
   saveSiteContent(content);
   return restoredData;
@@ -119,9 +120,57 @@ export const revertPageToPrevious = (pageKey) => {
  */
 export const resetPageToDefault = (pageKey) => {
   const content = getSiteContent();
-  // Snapshot before resetting so you can revert the reset
   if (content[pageKey]) saveSnapshot(pageKey, content[pageKey]);
   content[pageKey] = JSON.parse(JSON.stringify(siteContentJson[pageKey]));
   saveSiteContent(content);
   return content[pageKey];
+};
+
+const remoteRequest = async (method, body) => {
+  if (!isBrowser) return null;
+  try {
+    const response = await fetch(REMOTE_API_PATH, {
+      method,
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: body ? JSON.stringify(body) : undefined
+    });
+    if (!response.ok) return null;
+    return response.json();
+  } catch {
+    return null;
+  }
+};
+
+export const fetchRemoteContent = async () => {
+  const result = await remoteRequest('GET');
+  return result?.content ?? null;
+};
+
+export const initRemoteContent = async () => {
+  const remoteContent = await fetchRemoteContent();
+  if (!remoteContent) return null;
+
+  const localContent = getSiteContent();
+  if (JSON.stringify(remoteContent) !== JSON.stringify(localContent)) {
+    saveSiteContent(remoteContent);
+    window.dispatchEvent(new Event('site_content_updated'));
+  }
+  return remoteContent;
+};
+
+export const saveRemoteContent = async (contentObj) => {
+  const result = await remoteRequest('POST', { content: contentObj });
+  if (result && result.success) {
+    window.dispatchEvent(new Event('site_content_updated'));
+    return true;
+  }
+  return false;
+};
+
+export const saveRemotePageContent = async (pageKey, pageData) => {
+  const content = getSiteContent();
+  content[pageKey] = pageData;
+  return saveRemoteContent(content);
 };

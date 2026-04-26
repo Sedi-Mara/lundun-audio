@@ -3,7 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { FiArrowRight } from 'react-icons/fi';
-import { getPageContent } from '../utils/content';
+import { useSiteContent } from '../utils/useSiteContent';
 import AudioPlayer from '../components/AudioPlayer';
 import SEO from '../components/SEO';
 
@@ -83,7 +83,7 @@ const CustomVideoPlayer = ({ videoId, title, customCover, native }) => {
 };
 
 export default function Home({ previewContent }) {
-  const content = previewContent || getPageContent('home');
+  const content = useSiteContent('home', previewContent);
 
   return (
     <>

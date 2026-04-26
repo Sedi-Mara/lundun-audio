@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { motion, AnimatePresence } from 'framer-motion';
-import { getPageContent } from '../utils/content';
+import { useSiteContent } from '../utils/useSiteContent';
 import SEO from '../components/SEO';
 
 const CustomVideoPlayer = ({ videoId, title, customCover, native }) => {
@@ -82,7 +82,7 @@ const CustomVideoPlayer = ({ videoId, title, customCover, native }) => {
 const categories = ['All', 'Advertisements', 'Film & TV', 'Original Music'];
 
 export default function Portfolio({ previewContent }) {
-  const content = previewContent || getPageContent('portfolio');
+  const content = useSiteContent('portfolio', previewContent);
   const [activeTab, setActiveTab] = useState('All');
 
   const filteredProjects = (content.projects || []).filter(p => activeTab === 'All' || p.category === activeTab);

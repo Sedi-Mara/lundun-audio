@@ -1,11 +1,11 @@
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { FaWhatsapp } from 'react-icons/fa';
-import { getPageContent } from '../utils/content';
+import { useSiteContent } from '../utils/useSiteContent';
 import SEO from '../components/SEO';
 
 export default function Contact({ previewContent }) {
-  const content = previewContent || getPageContent('contact');
+  const content = useSiteContent('contact', previewContent);
 
   return (
     <>

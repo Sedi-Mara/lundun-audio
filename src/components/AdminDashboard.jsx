@@ -151,12 +151,15 @@ const AdminDashboard = () => {
       let link = document.getElementById('gfont-loader');
       if (!link) { link = document.createElement('link'); link.id = 'gfont-loader'; link.rel = 'stylesheet'; document.head.appendChild(link); }
       link.href = `https://fonts.googleapis.com/css2?family=${fontOption.google}&display=swap`;
+      document.documentElement.style.setProperty('--font-sans', `'${fontName}', system-ui, sans-serif`);
+      document.documentElement.style.fontFamily = `'${fontName}', system-ui, sans-serif`;
       document.body.style.setProperty('--font-sans', `'${fontName}', system-ui, sans-serif`);
       document.body.style.fontFamily = `'${fontName}', system-ui, sans-serif`;
     }
     // Persist to content
     savePageContent('settings', { ...( siteContent.settings || {}), font: fontName });
     setSiteContent(prev => ({ ...prev, settings: { ...(prev.settings || {}), font: fontName } }));
+    window.dispatchEvent(new Event('lundun_font_changed'));
   };
 
   return (

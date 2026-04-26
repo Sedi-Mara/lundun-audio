@@ -1,12 +1,12 @@
 import { useState, useMemo } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { motion, AnimatePresence } from 'framer-motion';
-import { getPageContent } from '../utils/content';
+import { useSiteContent } from '../utils/useSiteContent';
 import AudioPlayer from '../components/AudioPlayer';
 import SEO from '../components/SEO';
 
 export default function Library({ previewContent }) {
-  const content = previewContent || getPageContent('libraryPage');
+  const content = useSiteContent('libraryPage', previewContent);
   const tracks = content.tracks || [];
 
   const [activeTag, setActiveTag] = useState('All');
