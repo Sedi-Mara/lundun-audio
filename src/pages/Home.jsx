@@ -162,7 +162,8 @@ export default function Home({ previewContent }) {
                 <img 
                   src={logo.src} 
                   alt={logo.alt} 
-                  className={`h-8 md:h-12 lg:h-14 w-auto object-contain drop-shadow-sm transition-all duration-700 ${logo.colored ? '' : 'filter brightness-0 invert'}`} 
+                  style={{ height: `${logo.size || 48}px`, width: 'auto' }}
+                  className={`object-contain drop-shadow-sm transition-all duration-700 ${logo.colored ? '' : 'filter brightness-0 invert'}`} 
                 />
               </div>
             ))}

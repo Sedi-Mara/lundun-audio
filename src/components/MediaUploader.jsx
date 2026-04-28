@@ -26,8 +26,12 @@ const MediaUploader = ({ currentUrl, onAddMedia }) => {
   const handleFileUpload = (e) => {
     const file = e.target.files[0];
     if (file) {
+      // If the file is larger than the threshold, show warning and abort upload to avoid large inline data URLs.
       if (file.size > LARGE_INLINE_BYTES) {
-        setSizeWarning(`This file is ${formatBytes(file.size)}. Embedding it inline will bloat your CMS database row and slow page loads. Consider uploading to Cloudinary and pasting the URL instead.`);
+        setSizeWarning(`This file is ${formatBytes(file.size)}. Embedding it inline will bloat your CMS database row and slow page loads. Please upload to Cloudinary and paste the URL instead.`);
+        // Abort further processing; do not read the file as a data URL.
+        if (fileInputRef.current) fileInputRef.current.value = '';
+        return;
       } else {
         setSizeWarning(null);
       }

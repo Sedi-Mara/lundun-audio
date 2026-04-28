@@ -10,15 +10,15 @@
     "ctaTitle": "Ready to elevate your sound?",
     "ctaSubtitle": "Reach out to discuss how a refined auditory presence can quietly transform your brand or production.",
     "logos": [
-      { "src": "/Netflix_2015_logo.svg", "alt": "Netflix", "colored": false },
-      { "src": "/Apple_Music_logo.svg", "alt": "Apple Music", "colored": false },
-      { "src": "/Self_service_showmax_logo_new.svg", "alt": "Showmax", "colored": false },
-      { "src": "/Nando's_wordmark.svg", "alt": "Nando's", "colored": false },
-      { "src": "/Sony_Music_Entertainment_Logo_2023.svg", "alt": "Sony Music", "colored": false },
-      { "src": "/game-seeklogo.svg", "alt": "Game Stores", "colored": true },
-      { "src": "/JSE.svg", "alt": "JSE", "colored": false },
-      { "src": "/msmlogoweb.png", "alt": "MSM Property Fund", "colored": false },
-      { "src": "/clover-logo-2024.svg", "alt": "Clover", "colored": true }
+      { "src": "/Netflix_2015_logo.svg", "alt": "Netflix", "colored": false, "size": 48 },
+      { "src": "/Apple_Music_logo.svg", "alt": "Apple Music", "colored": false, "size": 48 },
+      { "src": "/Self_service_showmax_logo_new.svg", "alt": "Showmax", "colored": false, "size": 48 },
+      { "src": "/Nando's_wordmark.svg", "alt": "Nando's", "colored": false, "size": 48 },
+      { "src": "/Sony_Music_Entertainment_Logo_2023.svg", "alt": "Sony Music", "colored": false, "size": 48 },
+      { "src": "/game-seeklogo.svg", "alt": "Game Stores", "colored": true, "size": 48 },
+      { "src": "/JSE.svg", "alt": "JSE", "colored": false, "size": 48 },
+      { "src": "/msmlogoweb.png", "alt": "MSM Property Fund", "colored": false, "size": 48 },
+      { "src": "/clover-logo-2024.svg", "alt": "Clover", "colored": true, "size": 48 }
     ],
     "campaigns": [
       { "brand": "Nando's", "campaign": "Open Letter", "videoId": "lV5yMuKeTlE" }, 

@@ -69,7 +69,7 @@ const DynamicEditor = ({ data, onChange, isRoot = false }) => {
           </div>
         );
       }
-
+      
       // regular string
       const isLongText = value.length > 80 || key.toLowerCase().includes('desc') || key.toLowerCase().includes('content') || key.toLowerCase().includes('bio');
       return (
@@ -89,6 +89,22 @@ const DynamicEditor = ({ data, onChange, isRoot = false }) => {
               onChange={(e) => handleChange(key, e.target.value)}
             />
           )}
+        </div>
+      );
+    }
+
+    if (typeof value === 'number') {
+      return (
+        <div key={key} className="form-group" style={{ margin: '1rem 0' }}>
+          <label style={{ display: 'block', marginBottom: '0.5rem', color: '#fff' }}>{formatLabel(key)}: {value}px</label>
+          <input
+            type="range"
+            min="20"
+            max="200"
+            value={value}
+            onChange={(e) => handleChange(key, parseInt(e.target.value))}
+            style={{ width: '100%' }}
+          />
         </div>
       );
     }
@@ -163,6 +179,7 @@ const DynamicEditor = ({ data, onChange, isRoot = false }) => {
                    Object.keys(value[0]).forEach(k => {
                       if (typeof value[0][k] === 'string') newObj[k] = '';
                       if (typeof value[0][k] === 'boolean') newObj[k] = false;
+                      if (typeof value[0][k] === 'number') newObj[k] = 48;
                    });
                 } else {
                    newObj = { title: '', desc: '' };
@@ -249,7 +266,15 @@ const DynamicEditor = ({ data, onChange, isRoot = false }) => {
 
   return (
     <div className="dynamic-editor">
-      {Object.entries(data).map(([key, val]) => renderField(key, val))}
+      {(() => {
+        const entries = Object.entries(data);
+        // If this looks like a logo object but is missing the 'size' property, 
+        // inject it into the entries so the slider appears in the editor.
+        if (data.src !== undefined && data.alt !== undefined && data.size === undefined) {
+          entries.push(['size', 48]);
+        }
+        return entries.map(([key, val]) => renderField(key, val));
+      })()}
     </div>
   );
 };
