@@ -86,7 +86,6 @@
     "heroSubtitle": "Explore our hand-crafted commercial scores, television themes, and elite original music productions.",
     "projects": [
       { "brand": "Piano Love", "desc": "Netflix Movie Scoring", "category": "Film & TV", "image": "https://res.cloudinary.com/dtl8l1au7/image/upload/v1768217847/Piano_Love_Piano_Love_Netflix_Movie_mjrfx1.png" },
-      { "brand": "Outlaws Season 2", "desc": "Showmax Series Core Audio", "category": "Film & TV", "image": "https://res.cloudinary.com/dtl8l1au7/image/upload/v1768217890/outlaws_S2_Showmax_Series_jytdw7.png" },
       { "brand": "Nando's", "desc": "Open Letter Campaign", "category": "Advertisements", "videoId": "lV5yMuKeTlE" }, 
       { "brand": "Game Stores", "desc": "Back to School", "category": "Advertisements", "videoId": "85_I3SGIY1o" },
       { "brand": "Berita", "desc": "Songs In The Key Of Life (SAMA Award Winning Album)", "category": "Original Music", "image": "https://res.cloudinary.com/dtl8l1au7/image/upload/v1768217522/Berita_-_Songs_In_The_Key_Of_Life_SAMA_Award_Winning_Album_nvab4r.jpg" },
