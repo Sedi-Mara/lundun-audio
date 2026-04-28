@@ -16,12 +16,6 @@ export const initContent = () => {
 
   if (existing) {
     const parsed = JSON.parse(existing);
-
-    // Migration: Remove Outlaws Season 2 as requested (it's slowing down the site)
-    if (parsed.portfolio?.projects) {
-      parsed.portfolio.projects = parsed.portfolio.projects.filter(p => p.brand !== 'Outlaws Season 2');
-    }
-
     content = mergeContent(parsed, siteContentJson);
   }
 
