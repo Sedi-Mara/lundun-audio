@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import DynamicEditor, { formatLabel } from './DynamicEditor';
-import { getSiteContent, savePageContent, resetPageToDefault, revertPageToPrevious, hasPreviousSnapshot, saveRemotePageContent } from '../utils/content';
+import { getSiteContent, savePageContent, resetPageToDefault, revertPageToPrevious, hasPreviousSnapshot, saveRemotePageContent, initRemoteContent } from '../utils/content';
 import { FONT_OPTIONS } from '../App';
 import './AdminStyles.css';
 
@@ -32,8 +32,7 @@ const AdminDashboard = () => {
     }
   }, []);
 
-  const loadData = () => {
-    const data = getSiteContent();
+  const applyLoadedData = (data) => {
     setSiteContent(data);
     const tabs = Object.keys(data).filter(k => k !== 'settings');
     if (tabs.length > 0) {
@@ -42,6 +41,15 @@ const AdminDashboard = () => {
       setCanRevert(hasPreviousSnapshot(firstTab));
     }
     if (data.settings?.font) setSelectedFont(data.settings.font);
+  };
+
+  const loadData = async () => {
+    // Show whatever is cached locally immediately...
+    applyLoadedData(getSiteContent());
+    // ...then pull the live content from the backend (Supabase) so the admin
+    // always reflects what's actually published, not a stale localStorage copy.
+    await initRemoteContent();
+    applyLoadedData(getSiteContent());
   };
 
   const handleLogin = (e) => {

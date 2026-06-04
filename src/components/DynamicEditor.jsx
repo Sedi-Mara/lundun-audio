@@ -180,6 +180,7 @@ const DynamicEditor = ({ data, onChange, isRoot = false }) => {
                       if (typeof value[0][k] === 'string') newObj[k] = '';
                       if (typeof value[0][k] === 'boolean') newObj[k] = false;
                       if (typeof value[0][k] === 'number') newObj[k] = 48;
+                      if (Array.isArray(value[0][k])) newObj[k] = [];
                    });
                 } else {
                    newObj = { title: '', desc: '' };
@@ -268,10 +269,16 @@ const DynamicEditor = ({ data, onChange, isRoot = false }) => {
     <div className="dynamic-editor">
       {(() => {
         const entries = Object.entries(data);
-        // If this looks like a logo object but is missing the 'size' property, 
+        // If this looks like a logo object but is missing the 'size' property,
         // inject it into the entries so the slider appears in the editor.
         if (data.src !== undefined && data.alt !== undefined && data.size === undefined) {
           entries.push(['size', 48]);
+        }
+        // If this is an audio track without a 'tags' array (added before tagging
+        // existed, or freshly created), inject an empty Tags editor so tags can
+        // always be added.
+        if (data.audioSrc !== undefined && data.tags === undefined) {
+          entries.push(['tags', []]);
         }
         return entries.map(([key, val]) => renderField(key, val));
       })()}

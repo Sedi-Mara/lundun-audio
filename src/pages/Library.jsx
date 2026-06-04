@@ -66,12 +66,12 @@ export default function Library({ previewContent }) {
       {/* Filter Bar */}
       <section className="sticky top-16 z-30 bg-bg-dark/80 backdrop-blur-xl border-b border-border-subtle py-4">
         <div className="container mx-auto px-6 max-w-5xl">
-          <div className="flex flex-wrap gap-2 justify-center">
+          <div className="flex gap-2 overflow-x-auto pb-1 -mx-6 px-6 snap-x [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden md:flex-wrap md:justify-center md:overflow-visible md:mx-0 md:px-0 md:pb-0">
             {allTags.map(tag => (
               <button
                 key={tag}
                 onClick={() => setActiveTag(tag)}
-                className={`px-4 py-1.5 rounded-full text-sm font-medium border transition-all duration-200 ${
+                className={`flex-shrink-0 snap-start px-4 py-1.5 rounded-full text-sm font-medium border transition-all duration-200 ${
                   activeTag === tag
                     ? 'bg-white text-black border-white shadow-lg scale-105'
                     : 'bg-white/5 text-text-muted border-white/10 hover:border-white/30 hover:text-white'
