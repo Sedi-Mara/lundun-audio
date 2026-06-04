@@ -337,8 +337,8 @@ const AdminDashboard = () => {
           
           {/* Quick Jump Nav Strip */}
           {siteContent[activeTab] && (
-            <div className="flex flex-wrap gap-2 sticky top-4 z-40 bg-bg-dark/80 backdrop-blur-md px-4 py-3 rounded-xl border border-white/10 mb-6 drop-shadow-xl">
-              <span className="text-xs uppercase tracking-widest text-text-muted mt-2 mr-2">Quick Jump:</span>
+            <div className="flex gap-2 overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden sticky top-4 z-40 bg-bg-dark/80 backdrop-blur-md px-4 py-3 rounded-xl border border-white/10 mb-6 drop-shadow-xl md:flex-wrap md:overflow-visible">
+              <span className="text-xs uppercase tracking-widest text-text-muted self-center mr-2 flex-shrink-0 whitespace-nowrap">Quick Jump:</span>
               {Object.keys(siteContent[activeTab]).map(key => (
                  <button 
                    key={key}
@@ -349,7 +349,7 @@ const AdminDashboard = () => {
                        window.scrollTo({ top: y, behavior: 'smooth' });
                      }
                    }}
-                   className="text-xs px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 transition-colors border border-white/5 tracking-wider capitalize"
+                   className="flex-shrink-0 whitespace-nowrap text-xs px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 transition-colors border border-white/5 tracking-wider capitalize"
                  >
                    {formatLabel(key)}
                  </button>
