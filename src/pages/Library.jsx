@@ -64,7 +64,7 @@ export default function Library({ previewContent }) {
       </section>
 
       {/* Filter Bar */}
-      <section className="sticky top-16 z-30 bg-bg-dark/80 backdrop-blur-xl border-b border-border-subtle py-4">
+      <section className="sticky top-28 md:top-32 z-30 bg-bg-dark/80 backdrop-blur-xl border-b border-border-subtle py-4">
         <div className="container mx-auto px-6 max-w-5xl">
           <div className="flex gap-2 overflow-x-auto pb-1 -mx-6 px-6 snap-x [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden md:flex-wrap md:justify-center md:overflow-visible md:mx-0 md:px-0 md:pb-0">
             {allTags.map(tag => (
