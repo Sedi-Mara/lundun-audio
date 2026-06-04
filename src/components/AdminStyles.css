@@ -207,3 +207,29 @@ textarea.form-input {
   max-width: 400px;
   width: 100%;
 }
+
+/* Mobile: tighten the chrome so the editor gets the space, not the layout. */
+@media (max-width: 768px) {
+  .admin-dashboard {
+    padding: 1.25rem 0.75rem;
+  }
+
+  .admin-header {
+    margin-bottom: 1rem;
+  }
+
+  .admin-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .glass-panel {
+    padding: 1rem;
+    border-radius: 12px;
+    margin-bottom: 1rem;
+  }
+
+  .btn {
+    padding: 0.6rem 1rem;
+    font-size: 0.9rem;
+  }
+}

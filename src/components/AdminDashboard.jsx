@@ -21,15 +21,24 @@ const AdminDashboard = () => {
   const [siteContent, setSiteContent] = useState({});
   const [activeTab, setActiveTab] = useState('');
   const [isSaving, setIsSaving] = useState(false);
-  const [showPreview, setShowPreview] = useState(true);
+  const isSmallScreen = () => typeof window !== 'undefined' && window.innerWidth <= 768;
+  const [showPreview, setShowPreview] = useState(() => !isSmallScreen());
   const [canRevert, setCanRevert] = useState(false);
   const [selectedFont, setSelectedFont] = useState('Inter');
+  const [isMobile, setIsMobile] = useState(isSmallScreen);
 
   useEffect(() => {
     if (sessionStorage.getItem('admin_auth') === 'true') {
       setIsAuthenticated(true);
       loadData();
     }
+  }, []);
+
+  // Track viewport size so the layout can collapse to a single column on phones.
+  useEffect(() => {
+    const onResize = () => setIsMobile(isSmallScreen());
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
   }, []);
 
   const applyLoadedData = (data) => {
@@ -196,14 +205,40 @@ const AdminDashboard = () => {
     <div className="admin-dashboard relative z-50 pointer-events-auto">
       <Helmet><title>CMS Dashboard - Lundun Audio</title></Helmet>
       
-      <header className="admin-header flex justify-between items-center" style={{ margin: 0, padding: '1rem 2rem' }}>
+      <header className="admin-header flex justify-between items-center" style={{ margin: 0, padding: isMobile ? '0.75rem 1rem' : '1rem 2rem' }}>
         <h1>CMS Dashboard</h1>
         <button onClick={handleLogout} className="logout-btn">Logout</button>
       </header>
 
-      <div className="admin-content" style={{ display: 'flex', gap: '2rem', alignItems: 'flex-start', padding: '1rem 2rem', width: '100%' }}>
+      <div className="admin-content" style={{ display: 'flex', flexDirection: isMobile ? 'column' : 'row', gap: isMobile ? '1rem' : '2rem', alignItems: isMobile ? 'stretch' : 'flex-start', padding: isMobile ? '0.75rem 1rem' : '1rem 2rem', width: '100%' }}>
         
-        {/* Sidebar */}
+        {/* Mobile: compact Page + Font dropdowns instead of the sidebar */}
+        {isMobile ? (
+          <div className="glass-panel" style={{ padding: '0.75rem', margin: 0, display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+            <label style={{ flex: '1 1 140px', display: 'flex', flexDirection: 'column', gap: '0.35rem', margin: 0 }}>
+              <span style={{ textTransform: 'uppercase', fontSize: '0.7rem', letterSpacing: '1.5px', color: '#9ca3af' }}>Page</span>
+              <select
+                className="form-input"
+                value={activeTab}
+                onChange={(e) => { setActiveTab(e.target.value); setCanRevert(hasPreviousSnapshot(e.target.value)); }}
+                style={{ textTransform: 'capitalize' }}
+              >
+                {tabs.map(tab => <option key={tab} value={tab}>{formatLabel(tab)}</option>)}
+              </select>
+            </label>
+            <label style={{ flex: '1 1 140px', display: 'flex', flexDirection: 'column', gap: '0.35rem', margin: 0 }}>
+              <span style={{ textTransform: 'uppercase', fontSize: '0.7rem', letterSpacing: '1.5px', color: '#9ca3af' }}>Site Font</span>
+              <select
+                className="form-input"
+                value={selectedFont}
+                onChange={(e) => handleFontChange(e.target.value)}
+              >
+                {FONT_OPTIONS.map(font => <option key={font.name} value={font.name}>{font.name}</option>)}
+              </select>
+            </label>
+          </div>
+        ) : (
+        /* Sidebar (desktop) */
         <div style={{ width: '220px', flexShrink: 0, position: 'sticky', top: '1rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
           {/* Pages */}
           <div className="glass-panel" style={{ padding: '1rem' }}>
@@ -253,16 +288,17 @@ const AdminDashboard = () => {
             </div>
           </div>
         </div>
+        )}
 
         {/* Editor Area */}
-        <div style={{ flexGrow: showPreview ? 0 : 1, width: showPreview ? '45%' : 'auto', transition: 'width 0.3s ease' }}>
+        <div style={{ flexGrow: 1, width: isMobile ? '100%' : (showPreview ? '45%' : 'auto'), minWidth: 0, transition: 'width 0.3s ease' }}>
           <div className="glass-panel" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem', flexWrap: 'wrap', gap: '1rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
               <span style={{ fontSize: '0.7rem', textTransform: 'uppercase', letterSpacing: '2px', color: '#9ca3af' }}>Editing</span>
               <span style={{ background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.12)', borderRadius: '9999px', padding: '0.2rem 0.9rem', fontSize: '0.9rem', fontWeight: 600, color: '#fff', textTransform: 'capitalize' }}>{formatLabel(activeTab)}</span>
             </div>
-            <div style={{ display: 'flex', gap: '1rem' }}>
-              <button 
+            <div style={{ display: 'flex', gap: isMobile ? '0.5rem' : '1rem', flexWrap: 'wrap', flex: isMobile ? '1 1 100%' : '0 0 auto' }}>
+              <button
                 className="btn btn-secondary"
                 onClick={() => setShowPreview(!showPreview)}
               >
@@ -332,14 +368,15 @@ const AdminDashboard = () => {
 
         {/* Live Preview Area */}
         {showPreview && (
-          <div 
-             className="bg-bg-dark text-white rounded-2xl overflow-y-auto shadow-2xl relative" 
-             style={{ 
-                flexGrow: 1, 
-                height: 'calc(100vh - 120px)', 
+          <div
+             className="bg-bg-dark text-white rounded-2xl overflow-y-auto shadow-2xl relative"
+             style={{
+                flexGrow: 1,
+                width: isMobile ? '100%' : 'auto',
+                height: isMobile ? '70vh' : 'calc(100vh - 120px)',
                 border: '1px solid rgba(255,255,255,0.1)',
-                position: 'sticky',
-                top: '1rem'
+                position: isMobile ? 'relative' : 'sticky',
+                top: isMobile ? 'auto' : '1rem'
              }}
           >
              <div className="sticky top-0 z-50 bg-black/80 backdrop-blur-md px-4 py-2 border-b border-white/10 flex items-center justify-between pointer-events-auto">
