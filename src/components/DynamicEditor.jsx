@@ -1,5 +1,6 @@
 import React from 'react';
 import MediaUploader from './MediaUploader';
+import VideoThumbnailPicker from './VideoThumbnailPicker';
 
 export const formatLabel = (key) => {
   const map = {
@@ -38,6 +39,12 @@ const DynamicEditor = ({ data, onChange, isRoot = false }) => {
   };
 
   const renderField = (key, value) => {
+    // The custom-cover field is handled by VideoThumbnailPicker for items that
+    // have a videoId, so don't also render the generic media field for it.
+    if (key === 'customCover' && data.videoId !== undefined) {
+      return null;
+    }
+
     // Skip internal fields if needed
     if (key === 'title' && typeof value === 'string') {
       // Don't let them rename the actual Page type title to keep tabs clean, but wait, maybe they want to. 
@@ -282,6 +289,17 @@ const DynamicEditor = ({ data, onChange, isRoot = false }) => {
         }
         return entries.map(([key, val]) => renderField(key, val));
       })()}
+
+      {/* Items with a video get a dedicated thumbnail picker (frame selection
+          plus a custom-cover upload), wired to the customCover field. */}
+      {data.videoId !== undefined && (
+        <VideoThumbnailPicker
+          videoId={data.videoId}
+          customCover={data.customCover}
+          native={data.native}
+          onChange={(url) => handleChange('customCover', url)}
+        />
+      )}
     </div>
   );
 };
