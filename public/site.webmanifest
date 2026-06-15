@@ -1,0 +1,12 @@
+{
+  "name": "Lundun Audio",
+  "short_name": "Lundun Audio",
+  "description": "Sonic branding, film scoring, and audio post-production by SAMA-nominated producer John Lundun.",
+  "icons": [
+    { "src": "/favicon-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "/favicon-512.png", "type": "image/png", "sizes": "512x512" }
+  ],
+  "theme_color": "#0a0a0b",
+  "background_color": "#0a0a0b",
+  "display": "standalone"
+}

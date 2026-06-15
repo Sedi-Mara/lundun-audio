@@ -23,7 +23,7 @@ export default function SEO({
     '@type': ['ProfessionalService', 'MusicGroup'],
     name: 'Lundun Audio',
     url: BASE_URL,
-    logo: `${BASE_URL}/favicon.svg`,
+    logo: `${BASE_URL}/favicon-512.png`,
     image: fullImage,
     description:
       'Lundun Audio is an international advertising music production studio led by SAMA award-winning composer John Lundun. We create bespoke commercial soundtracks, sonic branding, film scores, and sync-ready music for brands, advertising agencies, and broadcasters worldwide.',
