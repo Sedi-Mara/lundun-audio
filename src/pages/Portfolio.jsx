@@ -142,7 +142,7 @@ export default function Portfolio({ previewContent }) {
                 >
                   {/* Background Image or Video Component */}
                   {proj.videoId ? (
-                     <CustomVideoPlayer videoId={proj.videoId} title={proj.brand} customCover={proj.customCover} native={proj.native} />
+                     <CustomVideoPlayer key={`${proj.videoId}|${proj.customCover || ''}`} videoId={proj.videoId} title={proj.brand} customCover={proj.customCover} native={proj.native} />
                   ) : (
                      <div className="absolute inset-0 z-0">
                         <img src={proj.image} alt={proj.brand} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out opacity-80 group-hover:opacity-100" />

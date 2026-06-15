@@ -200,7 +200,7 @@ export default function Home({ previewContent }) {
               >
                 {/* 16:9 Video Container */}
                 <div className="relative w-full aspect-video rounded-[2rem] overflow-hidden border border-border-subtle mb-6 shadow-[0_10px_40px_-15px_rgba(0,0,0,0.5)] bg-surface flex items-center justify-center group-hover:border-accent/40 transition-colors duration-500">
-                  <CustomVideoPlayer videoId={ad.videoId} title={`${ad.brand} - ${ad.campaign}`} customCover={ad.customCover} native={ad.native} />
+                  <CustomVideoPlayer key={`${ad.videoId}|${ad.customCover || ''}`} videoId={ad.videoId} title={`${ad.brand} - ${ad.campaign}`} customCover={ad.customCover} native={ad.native} />
                 </div>
                 <div className="px-2">
                   <h3 className="text-2xl font-medium tracking-tight text-text-main mb-1">{ad.brand}</h3>
