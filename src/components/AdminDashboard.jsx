@@ -61,25 +61,36 @@ const AdminDashboard = () => {
     applyLoadedData(getSiteContent());
   };
 
-  const handleLogin = (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault();
-    const expected = import.meta.env.VITE_ADMIN_PASSWORD;
-    if (!expected) {
-      alert('Admin password is not configured. Set VITE_ADMIN_PASSWORD in your environment and rebuild.');
-      return;
-    }
-    if (password === expected) {
-      setIsAuthenticated(true);
+    try {
+      const response = await fetch('/api/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password })
+      });
+      if (!response.ok) {
+        alert(response.status === 401 ? 'Invalid password' : 'Login is unavailable. Check that ADMIN_PASSWORD and ADMIN_TOKEN are configured.');
+        return;
+      }
+      const { token } = await response.json();
+      if (!token) {
+        alert('Login failed: no token returned.');
+        return;
+      }
       sessionStorage.setItem('admin_auth', 'true');
+      sessionStorage.setItem('admin_token', token);
+      setIsAuthenticated(true);
       loadData();
-    } else {
-      alert('Invalid password');
+    } catch {
+      alert('Could not reach the login service.');
     }
   };
 
   const handleLogout = () => {
     setIsAuthenticated(false);
     sessionStorage.removeItem('admin_auth');
+    sessionStorage.removeItem('admin_token');
     setPassword('');
   };
 

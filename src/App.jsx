@@ -67,6 +67,16 @@ function FontManager() {
   return null;
 }
 
+// react-router preserves scroll position across navigations; reset to the top
+// whenever the path changes so each page starts at the top.
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+}
+
 function MainLayout() {
   const location = useLocation();
   const isAdmin = location.pathname.startsWith('/admin');
@@ -96,6 +106,7 @@ function App() {
     <HelmetProvider>
       <Router>
         <FontManager />
+        <ScrollToTop />
         <MainLayout />
       </Router>
     </HelmetProvider>

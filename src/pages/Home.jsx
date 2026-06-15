@@ -31,13 +31,18 @@ const CustomVideoPlayer = ({ videoId, title, customCover, native }) => {
     );
   }
 
+  // Only 16:9 thumbnail variants. maxresdefault is the best quality but 404s on
+  // older/SD uploads; mqdefault is lower-res but ALWAYS exists and is also 16:9.
+  // The 4:3 variants (sddefault/hqdefault/0.jpg) are deliberately excluded — they
+  // carry baked-in black letterbox bars that look wrong under object-cover.
   const thumbUrls = isRawVideo ? [customCover].filter(Boolean) : [
     customCover,
     `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`,
-    `https://img.youtube.com/vi/${videoId}/sddefault.jpg`,
-    `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`,
-    `https://img.youtube.com/vi/${videoId}/0.jpg`
+    `https://img.youtube.com/vi/${videoId}/mqdefault.jpg`
   ].filter(Boolean);
+
+  const advanceThumb = () => setThumbState(prev => prev + 1);
+  const hasThumb = thumbState < thumbUrls.length;
 
   return (
     <div className="absolute inset-0 w-full h-full cursor-pointer group/video" onClick={() => setIsPlaying(true)}>
@@ -55,16 +60,18 @@ const CustomVideoPlayer = ({ videoId, title, customCover, native }) => {
         )
       ) : (
         <>
-          {thumbUrls.length > 0 ? (
-            <img 
-              src={thumbUrls[thumbState]} 
-              alt={title} 
-              className="absolute inset-0 w-full h-full object-cover" 
-              onError={() => {
-                if (thumbState < thumbUrls.length - 1) {
-                  setThumbState(prev => prev + 1);
-                }
-              }} 
+          {hasThumb ? (
+            <img
+              key={thumbState}
+              src={thumbUrls[thumbState]}
+              alt={title}
+              className="absolute inset-0 w-full h-full object-cover"
+              onLoad={(e) => {
+                // YouTube serves a 120x90 gray "no thumbnail" placeholder with a
+                // 200 status (so onError won't fire); treat that as a miss too.
+                if (e.currentTarget.naturalWidth <= 120) advanceThumb();
+              }}
+              onError={advanceThumb}
             />
           ) : (
             <div className="absolute inset-0 w-full h-full bg-black flex items-center justify-center border border-white/5">

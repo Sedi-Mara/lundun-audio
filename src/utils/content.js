@@ -131,14 +131,17 @@ export const resetPageToDefault = (pageKey) => {
   return content[pageKey];
 };
 
+const ADMIN_TOKEN_KEY = 'admin_token';
+
 const remoteRequest = async (method, body) => {
   if (!isBrowser) return null;
   try {
+    const headers = { 'Content-Type': 'application/json' };
+    const token = sessionStorage.getItem(ADMIN_TOKEN_KEY);
+    if (token) headers.Authorization = `Bearer ${token}`;
     const response = await fetch(REMOTE_API_PATH, {
       method,
-      headers: {
-        'Content-Type': 'application/json'
-      },
+      headers,
       body: body ? JSON.stringify(body) : undefined
     });
     if (!response.ok) return null;
