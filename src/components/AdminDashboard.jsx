@@ -301,8 +301,9 @@ const AdminDashboard = () => {
         </div>
         )}
 
-        {/* Editor Area */}
-        <div style={{ flexGrow: 1, width: isMobile ? '100%' : (showPreview ? '45%' : 'auto'), minWidth: 0, transition: 'width 0.3s ease' }}>
+        {/* Editor Area — lifted above the sticky preview column so the action
+            buttons (Save Changes etc.) are never painted behind the preview. */}
+        <div style={{ flexGrow: 1, width: isMobile ? '100%' : (showPreview ? '45%' : 'auto'), minWidth: 0, transition: 'width 0.3s ease', position: 'relative', zIndex: 2 }}>
           <div className="glass-panel" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem', flexWrap: 'wrap', gap: '1rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
               <span style={{ fontSize: '0.7rem', textTransform: 'uppercase', letterSpacing: '2px', color: '#9ca3af' }}>Editing</span>
