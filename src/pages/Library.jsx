@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useRef, useEffect, useCallback } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useSiteContent } from '../utils/useSiteContent';
@@ -11,12 +11,33 @@ export default function Library({ previewContent }) {
 
   const [activeTag, setActiveTag] = useState('All');
 
+  // Scroll affordance: fade edges of the (desktop) filter bar when more
+  // pills exist above/below the visible ~2 rows.
+  const tagsRef = useRef(null);
+  const [scrollState, setScrollState] = useState({ up: false, down: false });
+
+  const updateFades = useCallback(() => {
+    const el = tagsRef.current;
+    if (!el) return;
+    const { scrollTop, scrollHeight, clientHeight } = el;
+    setScrollState({
+      up: scrollTop > 2,
+      down: scrollTop + clientHeight < scrollHeight - 2,
+    });
+  }, []);
+
   // Collect all unique tags across every track
   const allTags = useMemo(() => {
     const set = new Set();
     tracks.forEach(t => (t.tags || []).forEach(tag => set.add(tag)));
     return ['All', ...Array.from(set).sort()];
   }, [tracks]);
+
+  useEffect(() => {
+    updateFades();
+    window.addEventListener('resize', updateFades);
+    return () => window.removeEventListener('resize', updateFades);
+  }, [updateFades, allTags]);
 
   const filtered = useMemo(() => {
     if (activeTag === 'All') return tracks;
@@ -65,8 +86,18 @@ export default function Library({ previewContent }) {
 
       {/* Filter Bar */}
       <section className="sticky top-28 md:top-32 z-30 bg-bg-dark/80 backdrop-blur-xl border-b border-border-subtle py-4">
-        <div className="container mx-auto px-6 max-w-5xl">
-          <div className="flex gap-2 overflow-x-auto pb-1 -mx-6 px-6 snap-x [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden md:flex-wrap md:justify-center md:mx-0 md:px-0 md:pb-1 md:max-h-[5.25rem] md:overflow-y-auto md:overscroll-contain">
+        <div className="container mx-auto px-6 max-w-5xl relative">
+          {/* Top fade — appears once you scroll down past the first rows */}
+          <div
+            className={`pointer-events-none absolute inset-x-0 top-0 z-10 hidden h-7 bg-gradient-to-b from-bg-dark to-transparent transition-opacity duration-200 md:block ${
+              scrollState.up ? 'opacity-100' : 'opacity-0'
+            }`}
+          />
+          <div
+            ref={tagsRef}
+            onScroll={updateFades}
+            className="flex gap-2 overflow-x-auto pb-1 -mx-6 px-6 snap-x [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden md:flex-wrap md:justify-center md:mx-0 md:px-0 md:pb-1 md:max-h-[5.25rem] md:overflow-y-auto md:overscroll-contain"
+          >
             {allTags.map(tag => (
               <button
                 key={tag}
@@ -85,6 +116,22 @@ export default function Library({ previewContent }) {
                 )}
               </button>
             ))}
+          </div>
+          {/* Bottom fade + chevron — signals more pills below the visible rows */}
+          <div
+            className={`pointer-events-none absolute inset-x-0 bottom-0 z-10 hidden h-7 items-end justify-center bg-gradient-to-t from-bg-dark to-transparent transition-opacity duration-200 md:flex ${
+              scrollState.down ? 'opacity-100' : 'opacity-0'
+            }`}
+          >
+            <svg
+              className="w-4 h-4 text-text-muted animate-bounce"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth={2}
+            >
+              <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
           </div>
         </div>
       </section>
