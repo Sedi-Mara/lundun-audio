@@ -40,7 +40,7 @@ export default function Services({ previewContent }) {
                 {/* Image Showcase */}
                 <div className="w-full md:w-1/2">
                    <div className="relative aspect-[4/3] rounded-[2rem] overflow-hidden border border-border-subtle shadow-2xl group">
-                     <img src={svc.image} alt={svc.title} className="w-full h-full object-cover grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-1000 mix-blend-luminosity" />
+                     <img src={svc.image} alt={svc.title} loading="lazy" decoding="async" className="w-full h-full object-cover grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-1000 mix-blend-luminosity" />
                      {/* Soft dark vignette */}
                      <div className="absolute inset-0 bg-radial-gradient from-transparent to-bg-dark/40 pointer-events-none" />
                    </div>

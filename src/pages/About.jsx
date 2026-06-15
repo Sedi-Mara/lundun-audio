@@ -46,10 +46,12 @@ export default function About({ previewContent }) {
                  transition={{ duration: 0.6, delay: i * 0.1 }}
                  className="bg-surface/50 rounded-3xl border border-border-subtle p-3 lg:p-6 flex flex-col items-center justify-center text-center aspect-square shadow-lg group hover:border-accent/40 hover:bg-surface transition-colors"
                >
-                 <img 
-                   src={item.src} 
-                   alt={item.alt} 
-                   className={`w-full h-10 md:h-12 lg:h-16 object-contain mb-3 transition-all duration-500 opacity-40 group-hover:opacity-100 ${item.isWhiteBlock ? 'invert mix-blend-screen' : (item.useOriginalColors ? '' : 'filter brightness-0 invert')}`} 
+                 <img
+                   src={item.src}
+                   alt={item.alt}
+                   loading="lazy"
+                   decoding="async"
+                   className={`w-full h-10 md:h-12 lg:h-16 object-contain mb-3 transition-all duration-500 opacity-40 group-hover:opacity-100 ${item.isWhiteBlock ? 'invert mix-blend-screen' : (item.useOriginalColors ? '' : 'filter brightness-0 invert')}`}
                  />
                  <span className="text-[9px] md:text-[10px] lg:text-xs font-medium tracking-widest text-text-muted uppercase group-hover:text-accent transition-colors duration-500">
                    {item.label}

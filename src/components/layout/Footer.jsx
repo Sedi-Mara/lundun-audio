@@ -10,7 +10,7 @@ export default function Footer() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
             <div className="col-span-1 lg:col-span-2">
               <Link to="/" className="block mb-8">
-                <img src={logo} alt="Lundun Audio" className="h-20 md:h-28 w-auto object-contain hover:opacity-80 transition-opacity" />
+                <img src={logo} alt="Lundun Audio" loading="lazy" decoding="async" className="h-20 md:h-28 w-auto object-contain hover:opacity-80 transition-opacity" />
               </Link>
               <p className="text-text-muted max-w-sm mt-6 font-light leading-relaxed">
                 Elevating brands through thoughtful, restrained, and elegant audio design. We craft sounds that speak softly but resonate deeply.

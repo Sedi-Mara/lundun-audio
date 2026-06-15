@@ -65,6 +65,8 @@ const CustomVideoPlayer = ({ videoId, title, customCover, native }) => {
               key={thumbState}
               src={thumbUrls[thumbState]}
               alt={title}
+              loading="lazy"
+              decoding="async"
               className="absolute inset-0 w-full h-full object-cover"
               onLoad={(e) => {
                 // YouTube serves a 120x90 gray "no thumbnail" placeholder with a
@@ -107,9 +109,11 @@ export default function Home({ previewContent }) {
         
         {/* Studio Photographic Background - Soft & Muted */}
         <div className="absolute inset-0 z-0">
-          <img 
-            src="/main_hero.png" 
-            alt="Studio Background" 
+          <img
+            src="/main_hero.png"
+            alt="Studio Background"
+            fetchpriority="high"
+            decoding="async"
             className="w-full h-full object-cover object-center opacity-40 mix-blend-luminosity"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-bg-dark/50 via-bg-dark/80 to-bg-dark z-0" />
@@ -166,9 +170,11 @@ export default function Home({ previewContent }) {
           <div className="flex flex-wrap justify-center gap-12 md:gap-20 items-center">
             {content.logos?.map((logo, i) => (
               <div key={i} className={logo.colored ? "opacity-90 hover:opacity-100 transition-all duration-700" : "opacity-40 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-700"}>
-                <img 
-                  src={logo.src} 
-                  alt={logo.alt} 
+                <img
+                  src={logo.src}
+                  alt={logo.alt}
+                  loading="lazy"
+                  decoding="async"
                   style={{ height: `${logo.size || 48}px`, width: 'auto' }}
                   className={`object-contain drop-shadow-sm transition-all duration-700 ${logo.colored ? '' : 'filter brightness-0 invert'}`} 
                 />
@@ -264,7 +270,7 @@ export default function Home({ previewContent }) {
               >
                 {/* Background Image per card */}
                 <div className="absolute inset-0 z-0">
-                  <img src={service.image} alt={service.title} className="w-full h-full object-cover opacity-60 group-hover:scale-110 group-hover:opacity-80 transition-all duration-1000 mix-blend-luminosity" />
+                  <img src={service.image} alt={service.title} loading="lazy" decoding="async" className="w-full h-full object-cover opacity-60 group-hover:scale-110 group-hover:opacity-80 transition-all duration-1000 mix-blend-luminosity" />
                   <div className="absolute inset-0 bg-gradient-to-t from-bg-dark via-bg-dark/80 to-bg-dark/10 z-10" />
                 </div>
                 
@@ -290,7 +296,7 @@ export default function Home({ previewContent }) {
       {/* Soft Minimal CTA */}
       <section className="py-32 border-t border-border-subtle relative overflow-hidden bg-bg-dark">
         <div className="absolute inset-0 z-0 opacity-40 mix-blend-luminosity">
-          <img src={content.ctaImage || "/cta_mic.png"} alt="Call To Action Background" className="w-full h-full object-cover object-center" />
+          <img src={content.ctaImage || "/cta_mic.png"} alt="Call To Action Background" loading="lazy" decoding="async" className="w-full h-full object-cover object-center" />
           <div className="absolute inset-0 bg-gradient-to-r from-bg-dark via-bg-dark/60 to-transparent" />
         </div>
         

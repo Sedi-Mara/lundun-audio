@@ -62,6 +62,8 @@ const CustomVideoPlayer = ({ videoId, title, customCover, native }) => {
               key={thumbState}
               src={thumbUrls[thumbState]}
               alt={title}
+              loading="lazy"
+              decoding="async"
               className="absolute inset-0 w-full h-full object-cover group-hover/video:scale-105 transition-transform duration-700 opacity-80 group-hover/video:opacity-100"
               onLoad={(e) => {
                 // YouTube serves a 120x90 gray "no thumbnail" placeholder with a
@@ -145,7 +147,7 @@ export default function Portfolio({ previewContent }) {
                      <CustomVideoPlayer key={`${proj.videoId}|${proj.customCover || ''}`} videoId={proj.videoId} title={proj.brand} customCover={proj.customCover} native={proj.native} />
                   ) : (
                      <div className="absolute inset-0 z-0">
-                        <img src={proj.image} alt={proj.brand} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out opacity-80 group-hover:opacity-100" />
+                        <img src={proj.image} alt={proj.brand} loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out opacity-80 group-hover:opacity-100" />
                      </div>
                   )}
 

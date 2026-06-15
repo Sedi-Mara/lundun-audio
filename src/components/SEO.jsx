@@ -2,6 +2,14 @@ import { Helmet } from 'react-helmet-async';
 
 const BASE_URL = 'https://lundunaudio.com';
 
+// John Lundun's verified profiles — used for entity disambiguation (sameAs).
+const SOCIAL_PROFILES = [
+  'https://music.apple.com/za/artist/john-lundun/583567559',
+  'https://open.spotify.com/artist/0yZ5REAJnSQ71pr9yC9CVk',
+  'https://za.linkedin.com/in/john-lundun-9b357162',
+  'https://www.instagram.com/johnlundun/',
+];
+
 /**
  * SEO component with full meta tags, Open Graph, Twitter Cards,
  * hreflang international targeting, and JSON-LD structured data.
@@ -12,10 +20,24 @@ export default function SEO({
   path = '/',
   image = '/main_hero.png',
   jsonLd = null,
+  noindex = false,
 }) {
   const fullTitle = title ? `${title} | Lundun Audio` : 'Lundun Audio — International Advertising Music Production';
   const fullUrl = `${BASE_URL}${path}`;
   const fullImage = image.startsWith('http') ? image : `${BASE_URL}${image}`;
+
+  // Breadcrumb trail (Home > Current) for non-home pages — helps Google show
+  // a breadcrumb in results instead of a bare URL.
+  const breadcrumbLd = path !== '/' && title
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: BASE_URL },
+          { '@type': 'ListItem', position: 2, name: title, item: fullUrl },
+        ],
+      }
+    : null;
 
   // Default JSON-LD: ProfessionalService focused on advertising music
   const defaultJsonLd = {
@@ -32,7 +54,7 @@ export default function SEO({
       '@type': 'Person',
       name: 'John Lundun',
       jobTitle: 'CEO & Lead Composer — Advertising Music',
-      sameAs: ['https://music.apple.com'],
+      sameAs: SOCIAL_PROFILES,
     },
     address: {
       '@type': 'PostalAddress',
@@ -70,9 +92,7 @@ export default function SEO({
       ],
     },
     award: 'SAMA Award — Best Produced Album',
-    sameAs: [
-      'https://music.apple.com',
-    ],
+    sameAs: SOCIAL_PROFILES,
   };
 
   return (
@@ -83,7 +103,10 @@ export default function SEO({
       <link rel="canonical" href={fullUrl} />
 
       {/* Indexing */}
-      <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+      <meta
+        name="robots"
+        content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}
+      />
       <meta name="author" content="John Lundun" />
       <meta name="keywords" content="advertising music production, commercial music composer, TV commercial music, brand music, sonic branding, music for ads, advertising soundtrack, commercial score, sync licensing, film score composer, African advertising music, international music production, Amapiano advertising, John Lundun, Lundun Audio, Netflix music, Showmax scoring" />
 
@@ -118,6 +141,11 @@ export default function SEO({
       <script type="application/ld+json">
         {JSON.stringify(jsonLd || defaultJsonLd)}
       </script>
+      {breadcrumbLd && (
+        <script type="application/ld+json">
+          {JSON.stringify(breadcrumbLd)}
+        </script>
+      )}
     </Helmet>
   );
 }

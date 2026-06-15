@@ -10,6 +10,7 @@ import Portfolio from './pages/Portfolio';
 import Team from './pages/Team';
 import Contact from './pages/Contact';
 import Library from './pages/Library';
+import NotFound from './pages/NotFound';
 import AdminDashboard from './components/AdminDashboard';
 import { getPageContent, initContent, initRemoteContent } from './utils/content';
 
@@ -94,6 +95,7 @@ function MainLayout() {
           <Route path="/contact" element={<Contact />} />
           <Route path="/library" element={<Library />} />
           <Route path="/admin" element={<AdminDashboard />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
       {!isAdmin && <Footer />}
