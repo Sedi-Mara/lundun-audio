@@ -8,10 +8,19 @@ export default function About({ previewContent }) {
   return (
     <>
       <SEO
-        title="About — John Lundun, Commercial Music Composer"
-        description="John Lundun is a SAMA award-winning commercial music composer and audio director. With credits spanning Netflix, Showmax, Nando's, and Sony Music, he crafts advertising music that resonates globally from his studio in Pretoria."
+        title="John Lundun — Commercial Music Composer & Producer"
+        description="John Lundun (also known as Lundun) is a SAMA award-winning commercial music composer, producer, and audio director. With credits spanning Netflix, Showmax, Nando's, and Sony Music, he crafts advertising music that resonates globally from his studio in Pretoria."
         path="/about"
         image="/main_hero.png"
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'ProfilePage',
+          url: 'https://lundunaudio.com/about',
+          name: 'John Lundun — Commercial Music Composer & Producer',
+          // The page is *about* the person; reference the sitewide Person
+          // entity by @id so Google merges them into one profile.
+          mainEntity: { '@id': 'https://lundunaudio.com/#john-lundun' },
+        }}
       />
 
       <section className="pt-40 pb-20">

@@ -52,9 +52,9 @@ export const ROUTES = [
   },
   {
     path: '/about',
-    title: 'About — John Lundun, Commercial Music Composer',
+    title: 'John Lundun — Commercial Music Composer & Producer',
     description:
-      "John Lundun is a SAMA award-winning commercial music composer and audio director. With credits spanning Netflix, Showmax, Nando's, and Sony Music, he crafts advertising music that resonates globally from his studio in Pretoria.",
+      "John Lundun (also known as Lundun) is a SAMA award-winning commercial music composer, producer, and audio director. With credits spanning Netflix, Showmax, Nando's, and Sony Music, he crafts advertising music that resonates globally from his studio in Pretoria.",
     changefreq: 'monthly',
     priority: '0.7',
   },

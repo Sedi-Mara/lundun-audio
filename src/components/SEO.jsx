@@ -10,6 +10,51 @@ const SOCIAL_PROFILES = [
   'https://www.instagram.com/johnlundun/',
 ];
 
+// Stable @ids so the Person and Organization entities can cross-reference each
+// other (founder / worksFor) and Google merges them into one knowledge graph.
+const PERSON_ID = `${BASE_URL}/#john-lundun`;
+const ORG_ID = `${BASE_URL}/#organization`;
+
+// Standalone Person entity, emitted on EVERY page (independent of the page's
+// own jsonLd). This is the primary signal for ranking on the name searches
+// "John Lundun" and "Lundun" — a dedicated, linkable person entity with
+// alternateName + sameAs, rather than a person merely nested as an org founder.
+const PERSON_LD = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': PERSON_ID,
+  name: 'John Lundun',
+  alternateName: ['Lundun', 'John Lundun Music'],
+  url: `${BASE_URL}/about`,
+  mainEntityOfPage: `${BASE_URL}/about`,
+  image: `${BASE_URL}/main_hero.png`,
+  jobTitle: 'Commercial Music Composer, Producer & Audio Director',
+  description:
+    "John Lundun — known professionally as Lundun — is a SAMA award-winning commercial music composer, producer, and audio director, and the founder of Lundun Audio. He composes advertising music, sonic branding, film and TV scores, and Amapiano for brands and broadcasters including Netflix, Showmax, Nando's, Game Stores, and Sony Music.",
+  worksFor: { '@type': 'Organization', '@id': ORG_ID, name: 'Lundun Audio', url: BASE_URL },
+  knowsAbout: [
+    'Advertising Music',
+    'Commercial Soundtrack Composition',
+    'Sonic Branding',
+    'Film & TV Scoring',
+    'Sync Licensing',
+    'Amapiano',
+    'Music Production',
+  ],
+  nationality: { '@type': 'Country', name: 'South Africa' },
+  homeLocation: {
+    '@type': 'Place',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Pretoria',
+      addressRegion: 'Gauteng',
+      addressCountry: 'ZA',
+    },
+  },
+  award: 'SAMA Award — Best Produced Album',
+  sameAs: SOCIAL_PROFILES,
+};
+
 /**
  * SEO component with full meta tags, Open Graph, Twitter Cards,
  * hreflang international targeting, and JSON-LD structured data.
@@ -43,19 +88,17 @@ export default function SEO({
   const defaultJsonLd = {
     '@context': 'https://schema.org',
     '@type': ['ProfessionalService', 'MusicGroup'],
+    '@id': ORG_ID,
     name: 'Lundun Audio',
+    alternateName: 'Lundun',
     url: BASE_URL,
     logo: `${BASE_URL}/favicon-512.png`,
     image: fullImage,
     description:
       'Lundun Audio is an international advertising music production studio led by SAMA award-winning composer John Lundun. We create bespoke commercial soundtracks, sonic branding, film scores, and sync-ready music for brands, advertising agencies, and broadcasters worldwide.',
     priceRange: '$$',
-    founder: {
-      '@type': 'Person',
-      name: 'John Lundun',
-      jobTitle: 'CEO & Lead Composer — Advertising Music',
-      sameAs: SOCIAL_PROFILES,
-    },
+    founder: { '@id': PERSON_ID },
+    employee: { '@id': PERSON_ID },
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Pretoria',
@@ -140,6 +183,11 @@ export default function SEO({
       {/* JSON-LD Structured Data */}
       <script type="application/ld+json">
         {JSON.stringify(jsonLd || defaultJsonLd)}
+      </script>
+      {/* Standalone Person entity on every page — the core signal for the
+          "John Lundun" / "Lundun" name searches. */}
+      <script type="application/ld+json">
+        {JSON.stringify(PERSON_LD)}
       </script>
       {breadcrumbLd && (
         <script type="application/ld+json">
